@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín Dota 2</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:black;
+    color:white;
+}
+
+/* ===== PANTALLA INICIAL ===== */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:radial-gradient(circle, #1b2735, #090a0f);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:20;
+}
+
+#intro button{
+    padding:20px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    background:#ff4d6d;
+    color:white;
+    box-shadow:0 0 20px #ff4d6d;
+    transition:0.3s;
+}
+
+#intro button:hover{
+    transform:scale(1.1);
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+#main{
+    display:none; /* IMPORTANTE: solo none aquí */
+    height:100vh;
+    background:radial-gradient(circle, #1b2735, #090a0f);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* CARD */
+.hero-card{
+    background:rgba(0,0,0,0.75);
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 25px #00bfff;
+    z-index:10;
+}
+
+.hero-card img{
+    width:260px;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+button.hero-btn{
+    padding:10px 20px;
+    font-size:16px;
+    background:#00bfff;
+    border:none;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* EFECTO CORAZONES */
+.heart{
+    position:absolute;
+    top:-30px;
+    animation:fall linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    from{transform:translateY(0);}
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>🎮💙</h1>
+    <button onclick="iniciar()">Feliz San Valentín 💙</button>
+</div>
+
+<!-- CONTENIDO -->
+<div id="main">
+    <div class="hero-card">
+        <h2 id="heroName">Lich ❄️</h2>
+        <img id="heroImg" src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/heroes/lich_full.png">
+        <p id="mensaje">Una amistad fuerte como el hielo, que nunca se rompe 💙</p>
+        <button class="hero-btn" onclick="cambiarHeroe()">Cambiar Héroe 🎮</button>
+    </div>
+</div>
+
+<script>
+
+const heroes = [
+    {
+        name:"Lich ❄️",
+        img:"https://cdn.cloudflare.steamstatic.com/apps/dota2/images/heroes/lich_full.png",
+        msg:"Una amistad fuerte como el hielo, que nunca se rompe 💙"
+    },
+    {
+        name:"Shadow Demon 😈",
+        img:"https://cdn.cloudflare.steamstatic.com/apps/dota2/images/heroes/shadow_demon_full.png",
+        msg:"Nuestra amistad ilumina incluso las sombras más oscuras 🤝"
+    },
+    {
+        name:"Shadow Shaman (Rasta) ⚡",
+        img:"https://cdn.cloudflare.steamstatic.com/apps/dota2/images/heroes/shadow_shaman_full.png",
+        msg:"Amigos como nosotros controlan el juego… y la vida 🎮💪"
+    },
+    {
+        name:"Luna 🌙",
+        img:"https://cdn.cloudflare.steamstatic.com/apps/dota2/images/heroes/luna_full.png",
+        msg:"Brillas como la luna en las noches difíciles, gracias por tu amistad 🌙💙"
+    }
+];
+
+let index = 0;
+
+/* BOTÓN INICIO */
+function iniciar(){
+    document.getElementById("intro").style.display="none";
+
+    const main = document.getElementById("main");
+    main.style.display="flex";
+
+    iniciarEfecto();
+}
+
+/* CAMBIAR HEROE */
+function cambiarHeroe(){
+    index++;
+    if(index >= heroes.length) index = 0;
+
+    document.getElementById("heroName").innerText = heroes[index].name;
+    document.getElementById("heroImg").src = heroes[index].img;
+    document.getElementById("mensaje").innerText = heroes[index].msg;
+}
+
+/* EFECTO CORAZONES */
+function iniciarEfecto(){
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💙";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{heart.remove();},5000);
+    },300);
+}
+
+</script>
+
+</body>
+</html>
